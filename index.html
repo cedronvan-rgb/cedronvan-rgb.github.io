@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #fbc2eb, #f7a1c4);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.screen {
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+.cat {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 8px solid white;
+    object-fit: cover;
+}
+
+h1 {
+    color: #e84393;
+    font-size: 38px;
+    margin: 20px 0 10px;
+    font-family: ;
+    text-align: center  ;
+}
+ 
+h2 {
+    color: #e84393;
+    font-size: 20px;
+    
+}
+
+h3 {
+    color: #e84393;
+    font-size: 30px;
+    
+}
+
+h4 {
+    color: #e84393;
+    font-size: 20px;
+    
+}
+
+h5 {
+    color: #e84393;
+    font-size: 20px;
+    max-width: 600px;
+}
+
+p {
+    color: #ff6b9a;
+}
+
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    width: 300px;
+    height: 120px;
+    margin-left: 10;
+    margin-right: auto;
+}
+
+button {
+    padding: 14px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: linear-gradient(to right, #ff6b9a, #ff3f81);
+    color: white;
+    margin-left: 15px;
+}
+
+#noBtn {
+    background: #dcdde1;
+    position: absolute;
+    left: 250px;
+    top: 0px;
+}
+
+.success-box {
+    background: rgba(255,255,255,0.6);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    margin-left: 10px;
+    color: #e84393;
+    backdrop-filter: blur(10px);
+}
+
+.replay {
+    margin-top: 30px;
+    background: white;
+    border: 2px solid #ff6b9a;
+    color: #ff3f81;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.confetti {
+    position:absolute;
+    width: 8px;
+    height: 8px;
+    background: red;
+    animation: fall 3s linear forwards;
+    margin-bottom: 700px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="firstScreen">
+    <img src="https://media.tenor.com/N3bmeZit47YAAAAM/cat-scottish-fold.gif" class="cat">
+    <h1>Will you be my  Valentine?</h1>
+    <h4>Please say yes bebii🥹...</h4>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn">Yes!</button>
+        <button id="noBtn">No</button>
+    </div>
+    <p>Try clicking "No"😏</p>
+
+</div>
+
+<div class="screen hidden" id="secondScreen">
+    <img src="https://media.tenor.com/w_xkJNZpzhgAAAAM/goofy.gif" class="cat">
+    <h1>Yaaay! 🎉</h1>
+
+    <div class="success-box">
+        <h2>Thank you for saying YES 💖</h2>
+        <h3>💝Happy Valentine's Day</h3>
+        <h5>Hi my Bebii, just want you to know how incredibly grateful I am for you.
+             Having you in my life is such a beautiful blessing. Thank you for your patience, your kindness, your
+understanding, and for loving me the way you do.
+You make my days brighter simply by being a
+part of them. I love you so, so much. Happy
+Valentines! See you soon
+    <p>-Your handsome bebii
+</div>
+
+
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttonArea = document.getElementById("buttonArea");
+const firstScreen = document.getElementById("firstScreen");
+const secondScreen = document.getElementById("secondScreen");
+
+// ✅ Move only inside center buttons area
+function moveNoButton() {
+
+    const areaWidth = buttonArea.clientWidth;
+    const areaHeight = buttonArea.clientHeight;
+
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    const x = Math.random() * (areaWidth - btnWidth);
+    const y = Math.random() * (areaHeight - btnHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+    firstScreen.classList.add("hidden");
+    secondScreen.classList.remove("hidden");
+    launchConfetti();
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// Confetti
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+            `hsl(${Math.random() * 360}, 100%, 60%)`;
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
